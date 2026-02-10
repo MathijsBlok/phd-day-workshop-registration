@@ -15,8 +15,8 @@ The utils have some convernience scripts for exorting data and extracting email 
 
 To run this project move all code to a server with 
 ```bash
-git clone https://github.com/yourusername/phdday-workshop.git
-cd phdday-workshop
+git clone git@github.com:MathijsBlok/phd-day-workshop-registration.git
+cd phd-day-workshop-registration
 docker-compose up -d --build
 ```
 
