@@ -8,7 +8,7 @@ This is a docker-compose project for workshop registration consisting of 4 parts
 * Traefik as reverse proxy
 
 To run this project, start with updating all values in between <> in the following files
-* ./dcoker-compose.yml
+* ./docker-compose.yml
 * ./utils/.env
 
 The utils have some convernience scripts for exorting data and extracting email addresses that are missing from either the database or eventbrite. 
