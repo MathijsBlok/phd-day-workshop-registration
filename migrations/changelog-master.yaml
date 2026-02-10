@@ -1,0 +1,140 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-sessions-table
+      author: you
+      changes:
+        - createTable:
+            tableName: sessions
+            columns:
+              - column:
+                  name: id
+                  type: SERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: timeslot
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: available
+                  type: INT
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: create-registrations-table
+      author: you
+      changes:
+        - createTable:
+            tableName: registrations
+            columns:
+              - column:
+                  name: id
+                  type: SERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: first_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: university
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: faculty
+                  type: varchar(255)
+              - column:
+                  name: slot1
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_slot1_session
+                    references: sessions(id)
+              - column:
+                  name: slot2
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_slot2_session
+                    references: sessions(id)
+              - column:
+                  name: slot3
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_slot3_session
+                    references: sessions(id)
+              - column:
+                  name: slot4
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_slot4_session
+                    references: sessions(id)
+              - column:
+                  name: present_after
+                  type: integer
+  - changeSet:
+      id: 3
+      author: me
+      changes:
+        - addColumn:
+            tableName: registrations
+            columns:
+              - column:
+                  name: is_vegan
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: has_allergies
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+        - addColumn:
+            tableName: sessions
+            columns:
+              - column:
+                  name: location
+                  type: varchar(255)
+  - changeSet:
+      id: 4
+      author: me
+      changes:
+        - addColumn:
+            tableName: registrations
+            columns:
+              - column:
+                  name: confirmation_sent
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false

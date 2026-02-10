@@ -1,0 +1,6 @@
+http:
+  services:
+    http-catchall:
+      loadBalancer:
+        servers:
+          - url: ""

@@ -1,0 +1,36 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+/*/dist
+/app/tmp
+/*/out-tsc
+/app/bazel-out
+
+# Node
+/*/node_modules
+/appnpm-debug.log
+/appyarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Miscellaneous
+/app/.angular/cache
+/app.sass-cache/
+/app/connect.lock
+/app/coverage
+/app/libpeerconnection.log
+/apptestem.log
+/app/typings
+
+# System files
+.DS_Store
+Thumbs.db
+utils/data
+utils/output

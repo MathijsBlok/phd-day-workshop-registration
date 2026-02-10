@@ -1,0 +1,23 @@
+{
+  "name": "utils",
+  "version": "1.0.0",
+  "scripts": {
+    "send": "node send-program.js",
+    "diff": "node difference.js",
+    "participation": "node participations.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "nodemailer": "^7.0.11",
+    "pg": "^8.16.3",
+    "typeorm": "^0.3.27"
+  },
+  "devDependencies": {
+    "dotenv": "^17.2.3",
+    "@types/nodemailer": "^7.0.4",
+    "@types/pg": "^8.15.6"
+  }
+}
+

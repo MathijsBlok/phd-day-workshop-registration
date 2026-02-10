@@ -1,0 +1,25 @@
+<h1 class="mb-5">Thank you</h1>
+<ul class="space-y-2 text-gray-700">
+    <li><span class="font-medium">First Name:</span> {{ registration.first_name }}</li>
+    <li><span class="font-medium">Last Name:</span> {{ registration.last_name }}</li>
+    <li><span class="font-medium">Email:</span> {{ registration.email }}</li>
+
+    <li><span class="font-medium">University:</span> {{ registration.university }}</li>
+    <li><span class="font-medium">Faculty:</span> {{ registration.faculty }}</li>
+
+    <li><span class="font-medium">Slot 1:</span> {{ registration.slot1 }}</li>
+    <li><span class="font-medium">Slot 2:</span> {{ registration.slot2 }}</li>
+    <li><span class="font-medium">Slot 3:</span> {{ registration.slot3 }}</li>
+    <li><span class="font-medium">Slot 4:</span> {{ registration.slot4 }}</li>
+    <li><span class="font-medium">Attending borrel:</span> {{ registration.present_after == 1 ? 'Yes' : 'No' }}</li>
+    <li>
+        <span class="font-medium">Registered At:</span>
+        {{ registration.created_at | date:'yyyy-MM-dd HH:mm' }}
+    </li>
+</ul>
+
+<p class="mt-6">We'll see you at the PhD Day on January 23rd 2026!</p>
+<img alt="Logo"
+     class="mx-auto mt-4 max-w-[100px]"
+     src="/logo.png"/>
+

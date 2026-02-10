@@ -1,0 +1,13 @@
+@if (control(); as ctrl) {
+    <mat-form-field class="w-full mb-5">
+        <mat-label>{{ label() }}</mat-label>
+        <mat-select [field]="ctrl">
+            @for (option of options(); track option) {
+                <mat-option [value]="option.value">{{ option.label }}</mat-option>
+            }
+        </mat-select>
+        @if (ctrl().touched() && ctrl().invalid()) {
+            <mat-error>{{ mapErrors(ctrl().errors()) }}</mat-error>
+        }
+    </mat-form-field>
+}

@@ -1,0 +1,10 @@
+@if (control(); as ctrl) {
+    <mat-form-field class="w-full mb-5">
+        <mat-label>{{ label() }}</mat-label>
+        <input [field]="ctrl" matInput>
+
+        @if (ctrl().touched() && ctrl().invalid()) {
+            <mat-error>{{ mapErrors(ctrl().errors()) }}</mat-error>
+        }
+    </mat-form-field>
+}

@@ -1,0 +1,8 @@
+http:
+  routers:
+    http-catchall:
+      rule: HostRegexp(`{host:(.*?)}`)
+      entrypoints: http
+      service: http-catchall
+      middlewares:
+        - redirect-to-https

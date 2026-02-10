@@ -1,0 +1,97 @@
+services:
+  traefik:
+    image: traefik
+    container_name: "traefik"
+    restart: always
+    command:
+      - "--api.insecure=true"
+      - "--metrics.prometheus=true"
+      - "--providers.docker=true"
+      - "--providers.file.watch=true"
+      - "--providers.file.directory=/rules"
+      - "--providers.docker.endpoint=unix:///var/run/docker.sock"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entryPoints.http.address=:80"
+      - "--entryPoints.https.address=:443"
+      - "--certificatesresolvers.letsencrypt.acme.tlschallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.email=<gmail email address to send confirmation from>"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/data/acme.json"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./traefik/rules:/rules
+      - traefik:/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.traefik.entrypoints: "https"
+      traefik.http.routers.traefik.tls: "true"
+      traefik.http.routers.traefik.tls.certresolver: "letsencrypt"
+
+  migrations:
+    build:
+      context: ./migrations
+      dockerfile: Dockerfile
+    container_name: phd-day_migrations
+    depends_on:
+      - db
+    environment:
+      - LIQUIBASE_COMMAND_URL=jdbc:postgresql://db:5432/phdday
+      - LIQUIBASE_COMMAND_USERNAME=postgres
+      - LIQUIBASE_COMMAND_PASSWORD=JODREcJfXOTzTPCDqKUnVJNw
+      - LIQUIBASE_COMMAND_CHANGELOG_FILE=changelog-master.yaml
+    command: [
+      "update"
+    ]
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: phd-day_api
+    restart: always
+    environment:
+      POSTGRES_DB_HOST: db
+      POSTGRES_DB_PORT: 5432
+      POSTGRES_DB_USER: postgres
+      POSTGRES_DB_PASSWORD: JODREcJfXOTzTPCDqKUnVJNw
+      POSTGRES_DB_NAME: phdday
+      EMAIL_USER: '<gmail email address to send confirmation from>'
+      EMAIL_KEY: '<gmail key>'
+    depends_on:
+      liquibase:
+        condition: service_completed_successfully
+
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: phd-day_app
+    restart: always
+    depends_on:
+      - api
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.phd-day.rule=Host(`workshopregistration.phd-day.nl`)"
+      - "traefik.http.routers.phd-day.entrypoints=https"
+      - "traefik.http.routers.phd-day.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.phd-day.middlewares=insecure@file"
+      - "traefik.http.routers.phd-day.service=phd-day"
+      - "traefik.http.services.phd-day.loadbalancer.server.port=80"
+
+  db:
+    image: postgres:16
+    container_name: phd-day_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: appdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:

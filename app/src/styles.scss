@@ -1,0 +1,22 @@
+@use "@angular/material/prebuilt-themes/azure-blue.css";
+
+@use '@angular/material' as mat;
+@use "tailwindcss";
+
+@include mat.toolbar-overrides((
+        container-background-color: var(--mat-sys-primary-container),
+));
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+p {
+  display: block;
+  margin-bottom: 2rem;
+}

@@ -1,0 +1,17 @@
+@if (control(); as ctrl) {
+    <div class="w-full mb-10">
+        <label>{{ label() }}</label>
+        <mat-radio-group (change)="change.emit($event)" [field]="ctrl" class="flex flex-col items-start">
+            @for (option of options(); track option.value) {
+                @if(!option.disabled){
+                    <mat-radio-button [value]="option.value">
+                        {{ option.label }}
+                    </mat-radio-button>
+                }
+            }
+        </mat-radio-group>
+        @if (ctrl().touched() && ctrl().invalid()) {
+            <mat-error class="ml-[16px] text-[0.8rem]">{{ mapErrors(ctrl().errors()) }}</mat-error>
+        }
+    </div>
+}
